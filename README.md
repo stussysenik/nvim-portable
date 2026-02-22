@@ -1,0 +1,123 @@
+# Portable LazyVim Config
+
+Minimal, powerful LazyVim setup with multi-language support, formatters, linters, and tmux config.
+
+## Quick Install
+
+```bash
+# On any new machine:
+git clone git@github.com:senik/nvim-portable.git
+cd nvim-portable
+bash install.sh
+# Open nvim — everything auto-installs on first launch
+```
+
+## What's Included
+
+### Neovim Plugins
+
+| File | What it does |
+|------|-------------|
+| `lua/plugins/neo-tree.lua` | `E` expand all / `z` collapse all folders in explorer |
+| `lua/plugins/folding.lua` | Treesitter-based code folding (`za` toggle, `zM` close all, `zR` open all) |
+| `lua/plugins/langs.lua` | Full language stack: LSP + formatters + linters + treesitter |
+
+### Languages Configured
+
+| Language | LSP | Formatter | Linter |
+|----------|-----|-----------|--------|
+| TypeScript/JS | tsserver | prettier | eslint_d |
+| Python | pyright | ruff/black | ruff |
+| C/C++ | clangd | clang-format | clangd |
+| Elixir | elixir-ls | mix format | — |
+| Ruby/Rails | solargraph | rubocop | rubocop |
+| Zig | zls | zigfmt | — |
+| Kotlin | kotlin-ls | ktlint | — |
+| Swift | sourcekit | swiftformat | — |
+| OCaml | ocamllsp | ocamlformat | — |
+| Lua | lua_ls | stylua | — |
+| Shell | bashls | shfmt | shellcheck |
+| Common Lisp | — | — | treesitter highlighting |
+| MATLAB | matlab_ls | — | — |
+
+### Tmux Config (`.tmux.conf`)
+
+Prefix changed from `Ctrl+B` to **`Ctrl+Space`**. Vim-style navigation.
+
+| Action | Key |
+|--------|-----|
+| Vertical split | `Ctrl+Space` then `\|` |
+| Horizontal split | `Ctrl+Space` then `-` |
+| New window | `Ctrl+Space` then `c` |
+| Switch panes | `Alt+h/j/k/l` (no prefix) |
+| Switch windows | `Alt+1/2/3/4/5` (no prefix) |
+| Resize panes | `Ctrl+Space` then `H/J/K/L` |
+| Reload config | `Ctrl+Space` then `r` |
+
+## Manual Installs (not auto-managed)
+
+```bash
+# OCaml
+brew install opam && opam init
+eval $(opam env)
+opam install ocaml-lsp-server ocamlformat
+
+# Swift formatter
+brew install swiftformat
+
+# Zig LSP
+brew install zls
+```
+
+## Key Shortcuts Reference
+
+### Navigation
+| Key | Action |
+|-----|--------|
+| `<leader>ff` | Find file |
+| `<leader>sg` | Grep text across project |
+| `<leader>ss` | Symbols in current file (definitions only) |
+| `<leader>sS` | Symbols across project (definitions only) |
+| `gd` | Go to definition |
+| `gr` | Go to references |
+| `K` | Hover docs |
+| `Ctrl+o` | Jump back |
+| `/` | Search in file (like Cmd+F) |
+
+### Editing
+| Key | Action |
+|-----|--------|
+| `gcc` | Toggle line comment |
+| `gbc` | Toggle block comment |
+| `<leader>cr` | Rename symbol everywhere |
+| `<leader>ca` | Code action (auto-fix) |
+| `<leader>cf` | Format file |
+| `<leader>cs` | Outline sidebar |
+
+### File Explorer (neo-tree)
+| Key | Action |
+|-----|--------|
+| `<leader>e` | Toggle explorer |
+| `E` | Expand all folders |
+| `z` | Collapse all folders |
+
+## Structure
+
+```
+nvim-portable/
+├── init.lua                    # Entry point
+├── lazyvim.json                # LazyVim metadata
+├── stylua.toml                 # Lua formatter config
+├── install.sh                  # One-command setup
+├── .tmux.conf                  # Tmux configuration
+├── lua/
+│   ├── config/
+│   │   ├── lazy.lua            # Plugin manager bootstrap
+│   │   ├── options.lua         # Vim options
+│   │   ├── keymaps.lua         # Custom keybindings
+│   │   └── autocmds.lua        # Auto-commands
+│   └── plugins/
+│       ├── neo-tree.lua        # Explorer expand/collapse
+│       ├── folding.lua         # Code folding
+│       └── langs.lua           # All language support
+```
