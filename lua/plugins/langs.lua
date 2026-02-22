@@ -7,11 +7,11 @@ return {
   { import = "lazyvim.plugins.extras.lang.elixir" },
   { import = "lazyvim.plugins.extras.lang.kotlin" },
   { import = "lazyvim.plugins.extras.lang.zig" },
-  { import = "lazyvim.plugins.extras.lang.swift" },
+  -- { import = "lazyvim.plugins.extras.lang.swift" }, -- no LazyVim extra yet; Swift LSP works via sourcekit-lsp
 
   -- ── Mason: auto-install LSPs, formatters, linters ──
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     opts = {
       ensure_installed = {
         -- Formatters

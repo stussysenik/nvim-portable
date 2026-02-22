@@ -156,6 +156,41 @@ brew install zls
 | `E` | Expand all folders |
 | `z` | Collapse all folders |
 
+## Learnings & Gotchas
+
+### Mason plugin load ordering
+
+LazyVim manages three Mason-related plugins that **must load in this order**:
+
+1. `mason-org/mason.nvim` — package manager (installs LSPs, formatters, linters)
+2. `mason-org/mason-lspconfig.nvim` — bridges Mason and nvim-lspconfig
+3. `neovim/nvim-lspconfig` — configures LSP servers
+
+**LazyVim handles this ordering automatically.** Don't override `priority`, `dependencies`, or `event` on these plugins unless you absolutely know what you're doing — breaking the order causes LSP servers to silently not attach.
+
+What's safe: adding `opts` to extend `ensure_installed` or `servers` (deep-merges with LazyVim defaults).
+
+### Mason org migration
+
+Mason moved from `williamboman/mason.nvim` to `mason-org/mason.nvim` (same for mason-lspconfig). The old URLs still redirect but use the new org name going forward.
+
+### Extras: two valid approaches
+
+LazyVim extras (e.g. `lang.typescript`, `lang.python`) can be enabled two ways:
+
+1. **`:LazyExtras` UI** — adds to `lazyvim.json` (managed, shows in UI)
+2. **`{ import = "lazyvim.plugins.extras.lang.typescript" }` in Lua** — direct import
+
+This config uses approach 2 (in `langs.lua`). Both work. Pick one — don't duplicate in both places.
+
+### Adding custom opts is safe
+
+When you add `opts` to a plugin that LazyVim already configures (mason, conform, nvim-lint, lspconfig, treesitter), lazy.nvim **deep-merges** your opts with LazyVim's. Your `ensure_installed` list extends theirs, your `servers` table adds to theirs. You're not replacing — you're extending.
+
+### Swift has no LazyVim extra
+
+There's no `lazyvim.plugins.extras.lang.swift` — importing it errors on fresh install. Swift LSP works through sourcekit-lsp (comes with Xcode), and swiftformat is installed manually via `brew install swiftformat`.
+
 ## Structure
 
 ```
