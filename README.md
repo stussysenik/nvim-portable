@@ -67,6 +67,44 @@ Prefix changed from `Ctrl+B` to **`Ctrl+Space`**. Vim-style navigation.
 | Resize panes | `Ctrl+Space` then `H/J/K/L` |
 | Reload config | `Ctrl+Space` then `r` |
 
+### Mobile Device Testing
+
+Test on a real phone hitting your local dev server:
+
+**Same WiFi (simplest, no install):**
+```bash
+# 1. Start dev server exposed to network
+npm run dev -- --host
+# or: next dev -H 0.0.0.0
+
+# 2. Get your Mac's local IP
+ipconfig getifaddr en0
+# → 192.168.1.42
+
+# 3. Open on phone: http://192.168.1.42:3000
+```
+
+**Different network / need HTTPS:**
+```bash
+# ngrok (simplest tunnel)
+brew install ngrok
+ngrok http 3000
+# → https://abc123.ngrok-free.app  ← open on any device, anywhere
+
+# Cloudflare Tunnel (free, production-grade)
+brew install cloudflared
+cloudflared tunnel --url http://localhost:3000
+# → https://random-words.trycloudflare.com
+```
+
+| Method | Install needed | HTTPS | Speed |
+|--------|---------------|-------|-------|
+| Same WiFi + `--host` | None | No | Instant |
+| ngrok | `brew install ngrok` | Yes | 2 seconds |
+| Cloudflare Tunnel | `brew install cloudflared` | Yes | 2 seconds |
+
+Same WiFi covers 90% of cases. Ngrok/Cloudflare for the rest.
+
 ## Manual Installs (not auto-managed)
 
 ```bash
