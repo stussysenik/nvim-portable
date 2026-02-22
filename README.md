@@ -174,14 +174,29 @@ What's safe: adding `opts` to extend `ensure_installed` or `servers` (deep-merge
 
 Mason moved from `williamboman/mason.nvim` to `mason-org/mason.nvim` (same for mason-lspconfig). The old URLs still redirect but use the new org name going forward.
 
-### Extras: two valid approaches
+### Extras must go in `lazyvim.json`, not plugin files
 
-LazyVim extras (e.g. `lang.typescript`, `lang.python`) can be enabled two ways:
+LazyVim loads specs in order: **core → extras → user plugins**. If you import extras inside `lua/plugins/langs.lua`, they load during the user-plugin phase (too late). LazyVim detects this and shows `lazyvim_check_order` warnings.
 
-1. **`:LazyExtras` UI** — adds to `lazyvim.json` (managed, shows in UI)
-2. **`{ import = "lazyvim.plugins.extras.lang.typescript" }` in Lua** — direct import
+**Wrong** — importing extras in a plugin file:
+```lua
+-- lua/plugins/langs.lua
+return {
+  { import = "lazyvim.plugins.extras.lang.typescript" }, -- ← loads too late
+}
+```
 
-This config uses approach 2 (in `langs.lua`). Both work. Pick one — don't duplicate in both places.
+**Right** — declare extras in `lazyvim.json` (or use `:LazyExtras` UI):
+```json
+{
+  "extras": [
+    "lazyvim.plugins.extras.lang.typescript",
+    "lazyvim.plugins.extras.lang.python"
+  ]
+}
+```
+
+This config uses `lazyvim.json`. The `langs.lua` file only contains custom `opts` overrides (mason, conform, lint, lspconfig, treesitter).
 
 ### Adding custom opts is safe
 

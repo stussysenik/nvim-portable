@@ -1,13 +1,5 @@
 return {
-  -- ── Language extras (each sets up LSP + formatter + treesitter) ──
-  { import = "lazyvim.plugins.extras.lang.typescript" },
-  { import = "lazyvim.plugins.extras.lang.python" },
-  { import = "lazyvim.plugins.extras.lang.clangd" },   -- C/C++
-  { import = "lazyvim.plugins.extras.lang.ruby" },
-  { import = "lazyvim.plugins.extras.lang.elixir" },
-  { import = "lazyvim.plugins.extras.lang.kotlin" },
-  { import = "lazyvim.plugins.extras.lang.zig" },
-  -- { import = "lazyvim.plugins.extras.lang.swift" }, -- no LazyVim extra yet; Swift LSP works via sourcekit-lsp
+  -- Language extras are managed via lazyvim.json (use :LazyExtras to toggle)
 
   -- ── Mason: auto-install LSPs, formatters, linters ──
   {
