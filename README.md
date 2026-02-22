@@ -40,7 +40,20 @@ bash install.sh
 | Common Lisp | — | — | treesitter highlighting |
 | MATLAB | matlab_ls | — | — |
 
-### Tmux Config (`.tmux.conf`)
+### Terminal Workflow
+
+**Ghostty is the recommended local workflow.** Native splits and tabs are simpler than tmux for day-to-day use:
+
+| Action | Ghostty Key |
+|--------|-------------|
+| Vertical split | `Cmd+D` |
+| Horizontal split | `Cmd+Shift+D` |
+| New tab | `Cmd+T` |
+| Switch panes | `Cmd+[` / `Cmd+]` |
+
+Tmux config is included for **SSH/remote sessions** where you need persistent terminals that survive disconnects.
+
+### Tmux Config (`.tmux.conf`) — Optional
 
 Prefix changed from `Ctrl+B` to **`Ctrl+Space`**. Vim-style navigation.
 
@@ -82,7 +95,11 @@ brew install zls
 | `gr` | Go to references |
 | `K` | Hover docs |
 | `Ctrl+o` | Jump back |
+| `Ctrl+i` | Jump forward |
 | `/` | Search in file (like Cmd+F) |
+| `gg` | Top of file |
+| `G` | Bottom of file |
+| `42G` | Go to line 42 |
 
 ### Editing
 | Key | Action |
